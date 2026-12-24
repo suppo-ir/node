@@ -1,0 +1,52 @@
+{
+  "name": "@suppo/node",
+  "version": "0.1.0",
+  "description": "Answer Suppo tool calls, register tools, and sign widget identity tokens from Node.js.",
+  "keywords": [
+    "suppo",
+    "support",
+    "ai",
+    "tools",
+    "function-calling",
+    "webhooks",
+    "express",
+    "nextjs"
+  ],
+  "homepage": "https://github.com/suppo-ir/node#readme",
+  "bugs": "https://github.com/suppo-ir/node/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suppo-ir/node.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
